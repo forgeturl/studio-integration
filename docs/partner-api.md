@@ -159,7 +159,9 @@ curl --fail-with-body -sS "${AUTH[@]}" "$API/scripts/$SCRIPT_ID" > script.json
 
 ### 4. 审阅脚本并获取视频预估
 
-在脚本成功且审阅完成后执行。保留原 `input.json` 的输入参数，仅添加脚本 ID 与当前版本；**不要将 `text` 换成生成后的台词**，接口会使用已保存、已审阅的脚本结果。
+在脚本成功且审阅完成后执行。使用原 `input.json` 作为报价基础，添加脚本 ID 与当前版本。请在 `text` 中继续传原参考内容，接口会读取已保存、已审阅的台词。
+
+0.14.2 支持用同一份脚本调整 `scene_style_id`、`cover_style_id`、`aspect_ratio` 和 `cover_ratios` 后重新报价。原文直出和录音还可以修改 `requirements` 中的画面偏好，AI 写稿继续沿用原写作要求。省略独立画风字段时，从 `style_id` 取值。切换到纯字幕分镜会去掉分镜图片，从纯字幕分镜切到图片时会按台词和分镜节奏在本地分配画面。报价使用所选设置和图片张数，提交视频任务时才预占真气。
 
 ```bash
 jq --slurpfile script script.json \
