@@ -7,6 +7,7 @@
   "style_id": "clean",
   "voice_ids": ["<可用音色ID>"],
   "speech_rate": 1.1,
+  "production": {"bgm_enabled": true, "bgm_volume": 0.12},
   "web_search": {"enabled": false, "max_results": 60},
   "scene_strategy": {"mode": "auto", "min": 12, "max": 20},
   "cover_ratios": ["16:9"]

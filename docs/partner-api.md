@@ -163,6 +163,8 @@ curl --fail-with-body -sS "${AUTH[@]}" "$API/scripts/$SCRIPT_ID" > script.json
 
 0.14.2 支持用同一份脚本调整 `scene_style_id`、`cover_style_id`、`aspect_ratio` 和 `cover_ratios` 后重新报价。原文直出和录音还可以修改 `requirements` 中的画面偏好，AI 写稿继续沿用原写作要求。省略独立画风字段时，从 `style_id` 取值。切换到纯字幕分镜会去掉分镜图片，从纯字幕分镜切到图片时会按台词和分镜节奏在本地分配画面。报价使用所选设置和图片张数，提交视频任务时才预占真气。
 
+0.15.0（待上线）可在视频报价的 `production` 里传 `bgm_volume`。范围为 0 到 1，默认 0.12，0 表示静音配乐。该值适用于可用的配乐。个人上传的曲目使用 Studio 网页登录会话，机构请求请省略 `bgm_asset_id`。配乐处理失败时继续交付原声。
+
 ```bash
 jq --slurpfile script script.json \
   '. + {script_id: $script[0].id,
