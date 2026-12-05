@@ -1,8 +1,8 @@
 {
   "bundle_sha256": "c0f2417e5436794a5b04f0b5ee668a093e59fb50b62bfb065cc70f23fc39e895",
   "contract_sha256": "c12e5e3c1bef5a75dcc8d6aa4ec4560ad186ea6c535fea79d2148a0eb0188bd1",
-  "run_url": "https://github.com/forgeturl/avm-website/actions/runs/47553780314",
-  "source_commit": "9440eaef98e1bfebc9e4a54e206b143e0062022e",
+  "run_url": "https://github.com/forgeturl/avm-website/actions/runs/47555939387",
+  "source_commit": "a4995874f693d7ac679e68e37420ba0985500d94",
   "status": "success",
   "version": "0.15.0"
 }
