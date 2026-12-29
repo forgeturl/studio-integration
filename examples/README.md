@@ -23,6 +23,13 @@ script = client.request("POST", "/scripts", {
 
 示例不自动购买、不自动重试创建任务。发生超时保留原请求和业务单号，用原参数确认结果；拿到 ID 后查询原任务。
 
+```python
+# 0.17.1 继续使用原脚本 ID。核对期间保留原预占，成功后读取实际消费。
+current = client.request("GET", f"/scripts/{script['id']}")
+if current["status"] == "succeeded":
+    print(current["charged_points"])
+```
+
 `request()` 仅用于机构 API 路径，禁止用它请求下载 URL。下载时将返回的相对路径按正式站点补全，使用独立、不携带机构密钥的 HTTP 请求。
 
 ## 为确认的台词设置配音（0.14.0，待上线）
